@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOTOY SENSIBILIZARTE - Portafolio Organizacional Final</title>
+    <!-- Tailwind CSS para el diseño moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para los iconos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; background-color: #fafafa; }
+        .italic-custom { font-style: italic; }
+        .text-balance { text-wrap: balance; }
+        
+        /* CORRECCIÓN: Hero con mejor layout para evitar superposiciones */
+        .hero-image { z-index: 1; position: relative; }
+        .hero-overlay { z-index: 2; opacity: 0.4; }
+        .hero-content { z-index: 3; position: relative; }
+        
+        /* Configuración de impresión optimizada para PDF */
+        @media print {
+            @page { size: A4; margin: 1cm; }
+            .no-print { display: none !important; }
+            .page-break { page-break-before: always; padding-top: 2rem !important; display: block; }
+            body { background: white; color: black; }
+            section { border: none !important; box-shadow: none !important; padding: 1rem 0 !important; min-height: auto !important; }
+            .shadow-xl, .shadow-2xl { box-shadow: none !important; border: 1px solid #eee !important; }
+            .bg-slate-950 { background-color: #020617 !important; -webkit-print-color-adjust: exact; color-adjust: exact; }
+            .bg-rose-500 { background-color: #f43f5e !important; -webkit-print-color-adjust: exact; color-adjust: exact; }
+            .bg-slate-900 { background-color: #0f172a !important; -webkit-print-color-adjust: exact; color-adjust: exact; }
+            .bg-slate-50 { background-color: #f8fafc !important; -webkit-print-color-adjust
