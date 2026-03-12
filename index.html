@@ -4,21 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TOTOY SENSIBILIZARTE - Portafolio Organizacional Final</title>
-    <!-- Tailwind CSS para el diseño moderno -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons para los iconos -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
-        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; background-color: #fafafa; }
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; background-color: #fafafa; overflow-x: hidden; }
         .italic-custom { font-style: italic; }
         .text-balance { text-wrap: balance; }
         
-        /* CORRECCIÓN: Hero con mejor layout para evitar superposiciones */
-        .hero-image { z-index: 1; position: relative; }
-        .hero-overlay { z-index: 2; opacity: 0.4; }
-        .hero-content { z-index: 3; position: relative; }
-        
+        /* Efecto de movimiento para la Galería */
+        .gallery-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .gallery-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 60px -12px rgba(244, 63, 94, 0.25);
+        }
+        .gallery-card img {
+            transition: transform 0.8s ease;
+        }
+        .gallery-card:hover img {
+            transform: scale(1.1);
+        }
+
         /* Configuración de impresión optimizada para PDF */
         @media print {
             @page { size: A4; margin: 1cm; }
@@ -27,7 +36,382 @@
             body { background: white; color: black; }
             section { border: none !important; box-shadow: none !important; padding: 1rem 0 !important; min-height: auto !important; }
             .shadow-xl, .shadow-2xl { box-shadow: none !important; border: 1px solid #eee !important; }
-            .bg-slate-950 { background-color: #020617 !important; -webkit-print-color-adjust: exact; color-adjust: exact; }
-            .bg-rose-500 { background-color: #f43f5e !important; -webkit-print-color-adjust: exact; color-adjust: exact; }
-            .bg-slate-900 { background-color: #0f172a !important; -webkit-print-color-adjust: exact; color-adjust: exact; }
-            .bg-slate-50 { background-color: #f8fafc !important; -webkit-print-color-adjust
+            .bg-slate-950 { background-color: #020617 !important; -webkit-print-color-adjust: exact; }
+            .text-transparent { color: #f43f5e !important; background: none !important; -webkit-background-clip: initial !important; }
+            .card-no-break { break-inside: avoid; page-break-inside: avoid; margin-bottom: 1rem; }
+            h1, h2, h3 { page-break-after: avoid; }
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 px-8 py-4 flex justify-between items-center shadow-sm no-print">
+        <div class="flex items-center gap-3">
+            <div class="relative w-10 h-10 flex items-center justify-center">
+                <div class="absolute top-0 w-full h-1/2 bg-slate-950 rounded-t-full"></div>
+                <div class="absolute top-1/3 w-full h-[2px] bg-slate-950"></div>
+                <div class="w-6 h-6 bg-rose-500 rounded-full mt-2 shadow-lg"></div>
+                <div class="absolute -right-1 bottom-0 w-1 h-5 bg-slate-950 rounded-full rotate-12"></div>
+            </div>
+            <div>
+                <span class="font-black text-xl uppercase italic-custom leading-none block tracking-tighter">Sensibilizarte</span>
+                <span class="text-rose-500 text-[8px] font-black uppercase tracking-[0.3em]">Grupo Empresarial</span>
+            </div>
+        </div>
+        <div class="hidden md:flex gap-6 text-[10px] font-black uppercase tracking-widest text-slate-400">
+            <a href="#inicio" class="hover:text-rose-500 transition-colors">Inicio</a>
+            <a href="#historia" class="hover:text-rose-500 transition-colors">Historia</a>
+            <a href="#portafolio" class="hover:text-rose-500 transition-colors">Portafolio</a>
+            <a href="#experiencias" class="hover:text-rose-500 transition-colors">Star</a>
+            <a href="#galeria" class="hover:text-rose-500 transition-colors">Galería</a>
+            <a href="#ecos" class="hover:text-rose-500 transition-colors">Ecos</a>
+        </div>
+    </nav>
+
+    <section id="inicio" class="min-h-screen flex items-center px-8 py-16 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center w-full">
+            <div class="text-balance z-10">
+                <div class="inline-block bg-white border border-slate-200 px-5 py-2 rounded-full mb-8 shadow-sm">
+                    <span class="text-[10px] font-black uppercase tracking-widest text-slate-600 italic-custom">
+                        "El humor: una herramienta seria y contundente"
+                    </span>
+                </div>
+                <h1 class="text-7xl lg:text-[110px] font-black text-slate-950 leading-[0.8] mb-10 tracking-tighter">
+                    TOTOY <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-slate-900 italic-custom">SENSIBILIZARTE.</span>
+                </h1>
+                <p class="text-xl text-slate-600 mb-10 leading-relaxed font-medium">
+                    No somos una consultora común. Somos un <strong>Grupo Empresarial</strong> nacido de la escuela del barro, la actuación profesional y la maestría en escena, haciendo de la <strong>salud mental nuestro fuerte y motor de transformación</strong>.
+                </p>
+                <div class="grid grid-cols-2 gap-8 pt-10 border-t border-slate-200">
+                    <div>
+                        <h4 class="font-black text-3xl italic-custom text-rose-500">12 Años</h4>
+                        <p class="text-[10px] uppercase font-black text-slate-400 tracking-widest mt-1">Cobertura Nacional</p>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-3xl italic-custom text-slate-950">SST</h4>
+                        <p class="text-[10px] uppercase font-black text-slate-400 leading-tight mt-1">Respaldado por especialistas técnicos</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative flex justify-end">
+                <div class="bg-slate-950 w-full max-w-[340px] aspect-[3/4.2] rounded-[60px] overflow-hidden shadow-2xl border-[12px] border-white transform rotate-2 hover:rotate-0 transition-all duration-700 flex flex-col items-center justify-center p-12 group">
+                    <img src="https://i.postimg.cc/SjbkHXMb/Whats-App-Image-2026-02-23-at-5-51-03-PM.jpg" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"                         <svg viewBox="0 0 450 150" class="h-20 text-white mb-4" fill="currentColor">
+                            <text x="0" y="115" fontSize="130" fontWeight="900" letterSpacing="-12">T</text>
+                            <circle cx="120" cy="85" r="55" stroke="currentColor" strokeWidth="35" fill="none" />
+                            <text x="180" y="115" fontSize="130" fontWeight="900" letterSpacing="-12">T</text>
+                        </svg>
+                        <p class="text-rose-400 font-black tracking-[0.4em] uppercase text-[10px] italic-custom"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia" class="bg-white py-32 px-8 page-break">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex items-center gap-4 mb-10">
+                <i data-lucide="history" class="text-rose-500 w-12 h-12"></i>
+                <h2 class="text-rose-500 font-black text-[10px] uppercase tracking-[0.5em]">Nuestra Trayectoria</h2>
+            </div>
+            <h3 class="text-6xl lg:text-7xl font-black italic-custom tracking-tighter mb-12 leading-[0.9]">Del escenario al <br/>ADN Organizacional.</h3>
+            <div class="grid md:grid-cols-2 gap-16 text-xl text-slate-600 leading-relaxed italic-custom">
+                <div class="space-y-8 border-l-4 border-rose-500 pl-10 font-medium text-balance">
+                    <p>Sensibilizarte nació un <strong>4 de mayo del 2014</strong>. En aquel entonces, nuestro mundo eran solo las puestas en escena con actores itinerantes.</p>
+                    <p>Hoy, esos actores ejecutan guiones respaldados técnicamente por <strong>ingenieros con especialización en salud ocupacional</strong>.</p>
+                </div>
+                <div class="space-y-8 text-balance">
+                    <p>Evolucionamos a un ecosistema de talleres experienciales, conferencias de alto impacto y shows de impro.</p>
+                    <p>Creemos que el arte y la humanidad son las únicas herramientas capaces de reconfigurar entornos y salvar vidas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portafolio" class="py-32 px-8 max-w-7xl mx-auto page-break text-balance">
+        <div class="text-center mb-20">
+            <h2 class="text-violet-600 font-black text-[10px] uppercase tracking-[0.5em] mb-4">Soluciones</h2>
+            <h3 class="text-6xl font-black italic-custom tracking-tighter">Estructura Organizacional</h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="p-12 rounded-[60px] bg-amber-50 border-2 border-amber-100 flex flex-col items-center text-center shadow-sm card-no-break">
+                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-8 shadow-sm">
+                    <i data-lucide="sparkles" class="text-amber-500 w-8 h-8"></i>
+                </div>
+                <h4 class="text-2xl font-black italic-custom mb-4 leading-tight">Pausas Cognitivas ✨</h4>
+                <p class="text-slate-600 text-sm italic-custom">Preparar la mente para procesar información de manera acertada antes de mover el cuerpo.</p>
+            </div>
+            <div class="p-12 rounded-[60px] bg-white border-2 border-rose-100 flex flex-col items-center text-center shadow-xl card-no-break">
+                <div class="w-16 h-16 bg-rose-50 rounded-2xl flex items-center justify-center mb-8 shadow-inner">
+                    <i data-lucide="brain" class="text-rose-500 w-8 h-8"></i>
+                </div>
+                <h4 class="text-2xl font-black italic-custom mb-4 leading-tight text-rose-500">Salud Mental: <br/>Nuestro Fuerte</h4>
+                <p class="text-slate-600 text-sm italic-custom">Interviniendo el riesgo psicosocial desde la vulnerabilidad y la maestría en escena.</p>
+            </div>
+            <div class="p-12 rounded-[60px] bg-white border-2 border-emerald-100 flex flex-col items-center text-center shadow-xl card-no-break">
+                <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center mb-8 shadow-inner">
+                    <i data-lucide="hard-hat" class="text-emerald-500 w-8 h-8"></i>
+                </div>
+                <h4 class="text-2xl font-black italic-custom mb-4 leading-tight">SST con <br/>Ingeniería</h4>
+                <p class="text-slate-600 text-sm italic-custom">Puestas en escena avaladas legal y técnicamente por Ingenieros Especialistas.</p>
+            </div>
+        </div>
+   </section>
+
+
+
+    <!-- SECCIÓN 4: EXPERIENCIAS STAR -->
+
+    <section id="experiencias" class="py-32 px-8 bg-slate-100 page-break">
+
+        <div class="max-w-7xl mx-auto">
+
+            <div class="text-center mb-20 text-balance">
+
+                <h2 class="text-rose-500 font-black text-[10px] uppercase tracking-[0.5em] mb-4">Menú de Autor</h2>
+
+                <h3 class="text-7xl font-black italic-custom tracking-tighter">Experiencias Star</h3>
+
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- 1 -->
+
+                <div class="p-10 rounded-[55px] border-2 border-rose-100 bg-white flex flex-col justify-between min-h-[420px] shadow-sm hover:shadow-2xl transition-all card-no-break">
+
+                    <div>
+
+                        <span class="text-[9px] font-black uppercase text-rose-500 tracking-[0.3em] mb-6 block">Insignia</span>
+
+                        <h4 class="text-4xl font-black italic-custom leading-none mb-6">"Cuando la mente se quiebra"</h4>
+
+                        <p class="text-slate-600 text-lg leading-relaxed italic-custom">Un viaje profundo para entender que romperse es parte de volverse a armar. Salud Mental 360.</p>
+
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-100 text-[10px] font-black uppercase text-slate-400 italic-custom">Sello Totoy</div>
+
+                </div>
+
+                <!-- 2 -->
+
+                <div class="p-10 rounded-[55px] border-2 border-emerald-100 bg-white flex flex-col justify-between min-h-[420px] shadow-sm card-no-break">
+
+                    <div>
+
+                        <span class="text-[9px] font-black uppercase text-emerald-500 tracking-[0.3em] mb-6 block">SST Técnico</span>
+
+                        <h4 class="text-4xl font-black italic-custom leading-none mb-6">"Prevención en Escena"</h4>
+
+                        <p class="text-slate-600 text-lg leading-relaxed italic-custom">Intervenciones disruptivas en puestos de trabajo con guiones técnicos especializados.</p>
+
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-100 text-[10px] font-black uppercase text-emerald-600 font-black italic-custom text-balance">Especialistas en SST</div>
+
+                </div>
+
+                <!-- 3 -->
+
+                <div class="p-10 rounded-[55px] border-2 border-violet-100 bg-white flex flex-col justify-between min-h-[420px] shadow-sm card-no-break">
+
+                    <div>
+
+                        <span class="text-[9px] font-black uppercase text-violet-500 tracking-[0.3em] mb-6 block">Inmersión</span>
+
+                        <h4 class="text-4xl font-black italic-custom leading-none mb-6">"Desconectar para Conectar"</h4>
+
+                        <p class="text-slate-600 text-lg leading-relaxed italic-custom text-balance">Sacamos al equipo de su entorno para reconfigurar sus sentidos y renovar su propósito.</p>
+
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-100 text-[10px] font-black uppercase text-slate-400 italic-custom">Propósito Real</div>
+
+                </div>
+
+                <!-- 4 -->
+
+                <div class="p-10 rounded-[55px] border-2 border-slate-200 bg-slate-900 text-white flex flex-col justify-between min-h-[420px] shadow-2xl card-no-break">
+
+                    <div>
+
+                        <span class="text-[9px] font-black uppercase text-rose-500 tracking-[0.3em] mb-6 block">Cambio</span>
+
+                        <h4 class="text-4xl font-black italic-custom leading-none mb-6">"Historias de un trasteo"</h4>
+
+                        <p class="text-slate-200 text-lg leading-relaxed italic-custom text-balance">Soltar lo viejo para cargar lo nuevo. Una metáfora potente sobre la evolución y resiliencia.</p>
+
+                    </div>
+
+                    <div class="pt-6 border-t border-white/10 text-[10px] font-black uppercase text-slate-400 italic-custom">Gestión Humana</div>
+
+                </div>
+
+                <!-- 5 -->
+
+                <div class="p-10 rounded-[55px] border-2 border-indigo-100 bg-white flex flex-col justify-between min-h-[420px] shadow-sm card-no-break">
+
+                    <div>
+
+                        <span class="text-[9px] font-black uppercase text-indigo-500 tracking-[0.3em] mb-6 block">Liderazgo</span>
+
+                        <h4 class="text-4xl font-black italic-custom leading-none mb-6">"Ponte en mis chagualos"</h4>
+
+                        <p class="text-slate-600 text-lg leading-relaxed italic-custom text-balance">Caminar en los zapatos del otro para liderar con verdadera humanidad y empatía táctica.</p>
+
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-100 text-[10px] font-black uppercase text-slate-400 italic-custom text-balance">Conexión Total</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+    <section id="galeria" class="py-32 px-8 bg-white page-break">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-rose-500 font-black text-[10px] uppercase tracking-[0.5em] mb-4">Momentos</h2>
+                <h3 class="text-6xl font-black italic-custom tracking-tighter">Galería de Experiencias</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="gallery-card relative h-80 rounded-[40px] overflow-hidden bg-slate-100 card-no-break">
+                    <img src="https://i.postimg.cc/9FxjGNx5/7E73A98B-CD06-4844-BEFE-35F17968D4EA.jpg" class="w-full h-full object-cover" alt="Experiencia 1">
+                </div>
+                <div class="gallery-card relative h-80 rounded-[40px] overflow-hidden bg-slate-100 card-no-break">
+                    <img src="https://i.postimg.cc/vmnFw8GZ/ee80839b-6863-4337-b94a-99e7c48dc16f.jpg" class="w-full h-full object-cover" alt="Experiencia 2">
+                </div>
+                <div class="gallery-card relative h-80 rounded-[40px] overflow-hidden bg-slate-100 card-no-break">
+                    <img src="https://i.postimg.cc/nzt8F8L0/IMG-9131.jpg" class="w-full h-full object-cover" alt="Experiencia 3">
+                </div>
+                <div class="gallery-card relative h-80 rounded-[40px] overflow-hidden bg-slate-100 card-no-break">
+                    <img src="https://i.postimg.cc/sgvCK98c/1df7261a-a7b7-498d-a27b-ea6fffe66afb.jpg" class="w-full h-full object-cover" alt="Experiencia 4">
+                </div>
+                <div class="gallery-card relative h-80 rounded-[40px] overflow-hidden bg-slate-100 card-no-break">
+                    <img src="https://i.postimg.cc/hjHXPtd3/IMG-0429.jpg" class="w-full h-full object-cover" alt="Experiencia 5">
+                </div>
+                <div class="gallery-card relative h-80 rounded-[40px] overflow-hidden bg-slate-100 card-no-break">
+                    <img src="https://i.postimg.cc/bv4y1FN4/2cc3036a-f564-4c1d-ae3f-d7e723659f8a.jpg" class="w-full h-full object-cover" alt="Experiencia 6">
+                </div>
+                <div class="gallery-card relative h-80 rounded-[40px] overflow-hidden bg-slate-100 card-no-break">
+                    <img src="https://i.postimg.cc/YCsMwygb/b81ab908-1b78-44ed-a434-9218da461fdc.jpg" class="w-full h-full object-cover" alt="Experiencia 7">
+                </div>
+                <div class="gallery-card relative h-80 rounded-[40px] overflow-hidden bg-slate-100 card-no-break">
+                    <img src="https://i.postimg.cc/6qcxbHtr/IMG-3505.avif" class="w-full h-full object-cover" alt="Experiencia 8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: ECOS (TESTIMONIOS) -->
+
+    <section id="ecos" class="bg-slate-950 py-32 px-8 text-white page-break">
+
+        <div class="max-w-7xl mx-auto">
+
+            <h2 class="text-rose-500 font-black text-center text-[10px] uppercase tracking-[0.6em] mb-20">Ecos de Transformación</h2>
+
+            <div class="grid md:grid-cols-2 gap-12 text-balance">
+
+                <!-- Nuevo Testimonio Jona -->
+
+                <div class="bg-white/5 p-12 rounded-[65px] border border-white/10 flex flex-col justify-between h-full relative overflow-hidden card-no-break">
+
+                    <i data-lucide="quote" class="absolute -top-4 -left-4 w-24 h-24 text-white/5"></i>
+
+                    <p class="text-xl font-bold italic-custom leading-tight mb-12">"Hola!! No sé si logres leer este mensaje... solo quiero pasar y darte las gracias, hoy te escuche en Subred Sur y me siento agradecido de tener semejante oportunidad, escucharte es una bendición y alivio para mí, tengo un proceso con la depresión y la ansiedad, 3 intentos de suicidio y muchos sueños... Gracias por ser, por contar y por brindarme eso tan bonito que sentí... Te mando un abrazo al alma. ¡Gracias!"</p>
+
+                    <div class="pt-8 border-t border-white/10 flex items-center gap-4">
+
+                        <div class="w-10 h-10 bg-rose-500 rounded-full"></div>
+
+                        <span class="text-sm font-black uppercase tracking-widest text-rose-500">Jona - Subred Sur</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Eco 1 -->
+
+                <div class="bg-white/5 p-12 rounded-[65px] border border-white/10 flex flex-col justify-between h-full relative overflow-hidden card-no-break">
+
+                    <p class="text-xl font-bold italic-custom leading-tight mb-12">"Gracias mil gracias, no te alcanzas a imaginar todo lo bonito que alcanzaste a hacer hoy... mi esposo quedó renovado. Dios te bendiga."</p>
+
+                    <div class="pt-8 border-t border-white/10 flex items-center gap-4">
+
+                        <div class="w-10 h-10 bg-rose-500 rounded-full"></div>
+
+                        <span class="text-sm font-black uppercase tracking-widest text-rose-500">Lizeth B. - Familia</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Eco 2 -->
+
+                <div class="bg-white/5 p-12 rounded-[65px] border border-white/10 flex flex-col justify-between h-full relative card-no-break">
+
+                    <p class="text-xl font-bold italic-custom leading-tight mb-12">"Gracias muchas gracias... usted ayer me cambió la vida... para bien."</p>
+
+                    <div class="pt-8 border-t border-white/10 flex items-center gap-4">
+
+                        <div class="w-10 h-10 bg-violet-500 rounded-full"></div>
+
+                        <span class="text-sm font-black uppercase tracking-widest text-violet-400">Participante Nutresa</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Eco 3 -->
+
+                <div class="bg-white/5 p-12 rounded-[65px] border border-white/10 flex flex-col justify-between h-full relative text-balance card-no-break">
+
+                    <p class="text-xl font-bold italic-custom leading-tight mb-12">"Me agradó la forma en que lo hizo, he venido pasando por momentos complejos y gracias por sacarme risas, pero también momentos de emoción. Millos campeón."</p>
+
+                    <div class="pt-8 border-t border-white/10 flex items-center gap-4">
+
+                        <div class="w-10 h-10 bg-slate-400 rounded-full"></div>
+
+                        <span class="text-sm font-black uppercase tracking-widest text-slate-400 text-balance">Andres S. - Cayre</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CIERRE -->
+
+
+    <footer class="py-32 px-8 text-center bg-white border-t border-slate-100 page-break">
+        <h3 class="text-7xl lg:text-9xl font-black italic-custom mb-6 tracking-tighter leading-none">Vamos que vamos.</h3>
+        <p class="text-rose-500 font-black uppercase tracking-[0.4em] mb-16 text-sm italic-custom text-balance">El humor, una herramienta seria y contundente al servicio del ADN organizacional</p>
+        
+        <div class="flex flex-wrap justify-center gap-8 opacity-30 grayscale font-black text-[11px] uppercase italic-custom max-w-5xl mx-auto mb-20">
+            COCA-COLA · BIMBO · NUTRESA · SURA · BOLÍVAR · COMPENSAR · ENEL · VANTI · ACUEDUCTO · VEOLIA · COLJUEGOS · SUBRED · SALESIANOS · SIBATÉ
+        </div>
+        
+        <div class="border-t border-slate-50 pt-12">
+            <p class="text-[12px] font-black uppercase text-slate-300 tracking-[0.8em]">TOTOY · SENSIBILIZARTE · 12 AÑOS</p>
+            <p class="text-[10px] text-slate-400 mt-2 italic-custom">"Puras ganas de creer que se puede"</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar los iconos de Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
